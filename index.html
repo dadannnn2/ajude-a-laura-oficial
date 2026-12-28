@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <!-- Meta Pixel Code -->
@@ -401,7 +401,7 @@ html_content = """<!DOCTYPE html>
       margin: 12px auto 14px;
     }
     .qr-img {
-      max-width: 240px;
+      max-width: 100%;
       width: 100%;
       height: auto;
       border-radius: 10px;
@@ -704,7 +704,7 @@ html_content = """<!DOCTYPE html>
       .grade-valores { grid-template-columns: repeat(4, 1fr); gap: 6px; }
       .btn-valor { font-size: 0.88rem; padding: 10px 2px; }
       .tag-destaque { font-size: 0.5rem; padding: 2px 4px; }
-      .qr-img { max-width: 200px; }
+      .qr-img { max-width: 100%; }
       .cta-fixo { font-size: 0.82rem; padding: 0.85rem 0.65rem; }
       .whatsapp-fixo { font-size: 0.78rem; padding: 0.85rem 0.75rem; }
       .rodape-jpv { padding-bottom: 5.5rem; }
@@ -1100,9 +1100,4 @@ html_content = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("index.html gerado com sucesso")
+```[cite: 4]
