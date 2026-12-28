@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <!-- Meta Pixel Code -->
@@ -21,6 +21,14 @@
   <title>Minha filha está há 16 dias INTERNADA na UTI — ajude a salvar a Laura | Abrace uma Vida</title>
   <meta name="description" content="Sou mãe solteira e minha filha está há 16 dias INTERNADA na UTI lutando contra uma pneumonia gravíssima. Não aguento mais ver ela sofrer e preciso de ajuda. Abrace uma Vida.">
 
+  <!-- Open Graph para compartilhamento no WhatsApp e Redes Sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Abrace uma Vida">
+  <meta property="og:title" content="Minha filha está há 16 dias na UTI — ajude a salvar a Laura">
+  <meta property="og:description" content="A pequena Laura tem apenas 9 meses e depende de oxigênio contínuo e medicação diária para viver. Qualquer valor via Pix ajuda a manter o tratamento.">
+  <meta property="og:image" content="capa-laura-respirar.jpg">
+
   <!-- Preload otimizado da imagem de capa para acelerar o LCP -->
   <link rel="preload" as="image" href="capa-laura-respirar.jpg" fetchpriority="high">
 
@@ -32,21 +40,23 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --brasa:      #e8432b;
-      --brasa-fundo:  #c7331d;
-      --brasa-veu:    #fdeae5;
-      --terra:      #e3832f;
-      --terra-fundo:  #c86c1f;
-      --terra-clara:  #f6a93b;
-      --cacau:      #4a2b22;
-      --cacau-noite:  #30170f;
-      --creme:      #fdf1e6;
-      --creme-fundo:  #f8e2cd;
-      --papel:      #fffaf5;
-      --folha:      #ffffff;
-      --tinta:      #3b231c;
-      --tinta-media:  #6b4d42;
-      --linha:      #ecd8c5;
+      --brasa:       #e8432b;
+      --brasa-fundo: #c7331d;
+      --brasa-veu:   #fdeae5;
+      --terra:       #e3832f;
+      --terra-fundo: #c86c1f;
+      --terra-clara: #f6a93b;
+      --cacau:       #4a2b22;
+      --cacau-noite: #30170f;
+      --creme:       #fdf1e6;
+      --creme-fundo: #f8e2cd;
+      --papel:       #fffaf5;
+      --folha:       #ffffff;
+      --tinta:       #3b231c;
+      --tinta-media: #6b4d42;
+      --linha:       #ecd8c5;
+      --verde-pix:   #25d366;
+      --verde-escuro:#128c7e;
     }
 
     html { scroll-behavior: smooth; }
@@ -88,12 +98,16 @@
       justify-content: center;
     }
     .selo-figura {
-      height: 94px;
+      height: 88px;
       width: auto;
       object-fit: contain;
     }
 
-    /* Selo de Visitantes Online ao Vivo Otimizado */
+    .online-visitors-wrapper {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
     .online-visitors-badge {
       display: inline-flex;
       align-items: center;
@@ -108,11 +122,6 @@
       font-family: inherit;
       margin: 14px auto 6px auto;
     }
-    .online-visitors-wrapper {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-    }
     .online-text strong {
       font-weight: 800;
       color: #15803d;
@@ -125,11 +134,12 @@
       border-radius: 50%;
       display: inline-block;
       flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
     }
 
     .coluna { max-width: 640px; margin: 0 auto; padding: 0 1.15rem; }
 
-    .chamada { padding: 1.25rem 0 1.05rem; text-align: center; }
+    .chamada { padding: 1.15rem 0 1rem; text-align: center; }
     .chamada-tag {
       display: inline-block;
       background: var(--brasa-veu);
@@ -140,31 +150,31 @@
       text-transform: uppercase;
       padding: 0.35rem 0.95rem;
       border-radius: 4px;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
       border: 1px solid #f7c9bd;
       font-family: 'Figtree', sans-serif;
     }
     .chamada h1 {
       font-family: 'Figtree', system-ui, sans-serif;
-      font-size: clamp(1.38rem, 5vw, 1.92rem);
+      font-size: clamp(1.36rem, 5vw, 1.88rem);
       font-weight: 800;
       line-height: 1.22;
       color: var(--cacau);
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.65rem;
     }
     .chamada p {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--tinta-media);
-      line-height: 1.7;
+      line-height: 1.68;
       max-width: 540px;
       margin: 0 auto;
     }
 
-    .capa { margin-bottom: 1.45rem; }
+    .capa { margin-bottom: 1.25rem; }
     .capa-img {
       width: 100%;
       aspect-ratio: 3 / 4;
-      max-height: min(86vh, 680px);
+      max-height: min(82vh, 640px);
       object-fit: cover;
       object-position: center 18%;
       display: block;
@@ -172,7 +182,7 @@
     }
     .capa-nota {
       background: var(--cacau);
-      color: rgba(255,255,255,0.88);
+      color: rgba(255,255,255,0.9);
       border-radius: 0 0 8px 8px;
       padding: 0.72rem 1rem;
       font-size: 0.8rem;
@@ -183,26 +193,38 @@
     .painel-meta {
       background: var(--folha);
       border: 1px solid var(--linha);
-      border-radius: 8px;
-      padding: 1.3rem 1.15rem 1.1rem;
+      border-radius: 10px;
+      padding: 1.2rem 1.15rem 1.05rem;
       margin-bottom: 1.35rem;
+      box-shadow: 0 2px 10px rgba(74, 43, 34, 0.04);
+    }
+    .painel-faltam {
+      display: inline-block;
+      background: var(--brasa-veu);
+      color: var(--brasa-fundo);
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.28rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.65rem;
     }
     .painel-topo {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
     }
     .painel-cifra {
-      font-size: 1.92rem;
+      font-size: 1.88rem;
       font-weight: 800;
       color: var(--terra-fundo);
       line-height: 1;
       font-family: 'Figtree', sans-serif;
     }
-    .painel-sub { font-size: 0.76rem; color: var(--tinta-media); margin-top: 0.28rem; }
+    .painel-sub { font-size: 0.78rem; color: var(--tinta-media); margin-top: 0.28rem; }
     .painel-pct {
-      font-size: 1.92rem;
+      font-size: 1.88rem;
       font-weight: 800;
       color: var(--brasa);
       line-height: 1;
@@ -220,9 +242,9 @@
     }
     .painel-trilho {
       width: 100%;
-      height: 10px;
+      height: 11px;
       background: var(--creme-fundo);
-      border-radius: 3px;
+      border-radius: 4px;
       overflow: hidden;
       margin-bottom: 0.75rem;
     }
@@ -230,7 +252,7 @@
       height: 100%;
       width: 88.75%;
       background: linear-gradient(90deg, var(--terra-clara), var(--terra), var(--brasa));
-      border-radius: 3px;
+      border-radius: 4px;
     }
     .painel-rodape {
       display: flex;
@@ -240,40 +262,209 @@
     }
     .painel-rodape strong { color: var(--tinta); font-weight: 700; }
 
-    .selo-pix {
-      font-size: 0.73rem;
-      color: var(--tinta-media);
-      text-align: center;
-      margin-bottom: 1.8rem;
+    /* Caixa de Doação Pix Otimizada */
+    .box-doacao {
+      background: var(--folha);
+      border: 2px solid var(--terra);
+      border-radius: 12px;
+      padding: 1.25rem 1rem 1.15rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 6px 20px rgba(74, 43, 34, 0.07);
     }
+    .doar-cabeca { text-align: center; margin-bottom: 1rem; }
+    .doar-cabeca h2 {
+      font-family: 'Figtree', system-ui, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+      line-height: 1.25;
+      color: var(--cacau);
+    }
+    .doar-cabeca p { font-size: 0.88rem; color: var(--tinta-media); line-height: 1.55; }
+
+    .grade-valores {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 14px 0 16px 0;
+      align-items: end;
+    }
+    .btn-valor {
+      background: #ffffff;
+      border: 2px solid var(--terra);
+      color: var(--cacau);
+      font-size: 1.02rem;
+      font-weight: 800;
+      padding: 12px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Figtree', sans-serif;
+      width: 100%;
+      text-align: center;
+      transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-valor:active { transform: scale(0.97); }
+    .btn-valor:hover, .btn-valor.selecionado {
+      background: var(--terra);
+      color: #ffffff;
+      border-color: var(--terra-fundo);
+    }
+    .btn-valor-caixa-destaque {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      width: 100%;
+    }
+    .tag-destaque {
+      background: var(--brasa);
+      color: #ffffff;
+      font-size: 0.56rem;
+      font-weight: 900;
+      padding: 3px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+      font-family: 'Figtree', sans-serif;
+      white-space: nowrap;
+    }
+    .btn-destaque {
+      background: linear-gradient(135deg, var(--brasa), var(--brasa-fundo));
+      color: #ffffff;
+      border: 2px solid #a62d1a;
+    }
+    .btn-destaque.selecionado {
+      background: linear-gradient(135deg, #176b3a, #128c7e);
+      border-color: #0e5a2f;
+    }
+
+    .aviso-valor-selecionado {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 8px;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .aviso-valor-selecionado.ativo { display: block; }
+
+    .pix-acao-area { text-align: center; margin: 14px 0 8px; }
+
+    .btn-copiar-principal {
+      background-color: var(--verde-pix);
+      color: #ffffff;
+      border: none;
+      padding: 15px 22px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 380px;
+      font-family: 'Figtree', sans-serif;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-copiar-principal:active { transform: scale(0.98); }
+
+    .passos-pix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 380px;
+      margin: 12px auto 14px;
+      text-align: center;
+    }
+    .passo-item {
+      background: var(--creme);
+      border: 1px solid var(--linha);
+      border-radius: 6px;
+      padding: 0.5rem 0.35rem;
+      font-size: 0.72rem;
+      color: var(--tinta);
+      line-height: 1.35;
+    }
+    .passo-item strong {
+      display: block;
+      color: var(--terra-fundo);
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.75rem;
+      margin-bottom: 2px;
+    }
+
+    .qr-wrapper {
+      margin: 12px auto 14px;
+    }
+    .qr-img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--linha);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .chave-manual-box { margin-top: 10px; }
+    .chave-manual-box p {
+      font-size: 12.5px;
+      color: var(--tinta-media);
+      margin-bottom: 5px;
+    }
+    .input-chave-pix {
+      width: 100%;
+      max-width: 340px;
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid var(--linha);
+      border-radius: 6px;
+      background: var(--papel);
+      color: var(--tinta);
+    }
+
     .caixa-seguranca {
       background: #f7fbf8;
       border: 1px solid #cfe8d7;
-      border-left: 4px solid #25d366;
+      border-left: 4px solid var(--verde-pix);
       border-radius: 8px;
       padding: 0.9rem 1rem;
       margin: 1rem 0 0.75rem;
       color: var(--tinta);
     }
     .caixa-seguranca h3 {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: #176b3a;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.5rem;
       font-family: 'Figtree', sans-serif;
     }
     .caixa-seguranca p {
       font-size: 0.8rem;
       line-height: 1.55;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.42rem;
     }
     .caixa-seguranca p:last-child { margin-bottom: 0; }
 
-    hr.divisa { border: none; border-top: 1px solid var(--linha); margin: 1.8rem 0; }
+    .selo-pix {
+      font-size: 0.75rem;
+      color: var(--tinta-media);
+      text-align: center;
+      margin-top: 0.65rem;
+      cursor: pointer;
+    }
 
-    .bloco { margin-bottom: 1.55rem; }
+    hr.divisa { border: none; border-top: 1px solid var(--linha); margin: 1.75rem 0; }
+
+    .bloco { margin-bottom: 1.5rem; }
     .bloco-titulo {
       font-family: 'Figtree', system-ui, sans-serif;
-      font-size: 1.14rem;
+      font-size: 1.12rem;
       font-weight: 700;
       line-height: 1.32;
       color: var(--folha);
@@ -285,7 +476,7 @@
     .bloco p {
       font-size: 0.98rem;
       color: var(--tinta);
-      line-height: 1.84;
+      line-height: 1.82;
       margin-bottom: 0.78rem;
       padding: 0 0.1rem;
     }
@@ -307,7 +498,7 @@
     .frase-forte {
       text-align: center;
       font-family: 'Figtree', system-ui, sans-serif;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--cacau);
       background: linear-gradient(135deg, var(--creme), var(--brasa-veu));
@@ -317,12 +508,27 @@
       line-height: 1.5;
     }
 
+    .cta-intermediario {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--brasa), var(--brasa-fundo));
+      color: #ffffff;
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 0.95rem 1.2rem;
+      border-radius: 8px;
+      margin: 1.1rem 0 0.4rem;
+      box-shadow: 0 4px 12px rgba(232, 67, 43, 0.25);
+    }
+
     .fala-familia {
       background: var(--creme);
       border: 1px solid var(--linha);
       border-radius: 8px;
       padding: 1.15rem 1.2rem;
-      margin: 1.25rem 0;
+      margin: 1.2rem 0;
       font-size: 0.96rem;
       font-style: italic;
       color: var(--tinta);
@@ -332,82 +538,21 @@
     .fala-familia cite {
       display: block;
       margin-top: 0.55rem;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-style: normal;
       font-weight: 800;
       color: var(--cacau);
     }
 
-    .doar-cabeca { text-align: center; margin-bottom: 1.15rem; }
-    .doar-cabeca h2 {
-      font-family: 'Figtree', system-ui, sans-serif;
-      font-size: 1.32rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-      line-height: 1.25;
-      color: var(--cacau);
-    }
-    .doar-cabeca p { font-size: 0.88rem; color: var(--tinta-media); line-height: 1.6; }
-
-    .grade-valores {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 15px 0 20px 0;
-      align-items: end;
-    }
-    .btn-valor {
-      background: #ffffff;
-      border: 2px solid #e3832f;
-      color: #4a2b22;
-      font-size: 1.05rem;
-      font-weight: 800;
-      padding: 12px 5px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: 'Figtree', sans-serif;
-      width: 100%;
-      text-align: center;
-    }
-    .btn-valor:hover, .btn-valor.selecionado {
-      background: #e3832f;
-      color: #ffffff;
-      border-color: #c86c1f;
-    }
-    .btn-valor-caixa-destaque {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      width: 100%;
-    }
-    .tag-destaque {
-      background: #e8432b;
-      color: #ffffff;
-      font-size: 0.58rem;
-      font-weight: 900;
-      padding: 3px 6px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 4px;
-      font-family: 'Figtree', sans-serif;
-    }
-    .btn-destaque {
-      background: linear-gradient(135deg, #e8432b, #c7331d) !important;
-      color: #ffffff !important;
-      border: 2px solid #a62d1a !important;
-    }
-
-    .depoimentos { margin-bottom: 1.8rem; }
+    .depoimentos { margin-bottom: 1.75rem; }
     .depoimentos-titulo {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--tinta-media);
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       font-family: 'Figtree', sans-serif;
     }
-    .depoimento { border-bottom: 1px solid var(--linha); padding: 1rem 0; }
+    .depoimento { border-bottom: 1px solid var(--linha); padding: 0.95rem 0; }
     .depoimento:last-child { border-bottom: none; }
     .depoimento-topo { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
     .depoimento-foto {
@@ -420,7 +565,7 @@
     }
     .depoimento-nome { font-size: 0.86rem; font-weight: 800; color: var(--tinta); line-height: 1.2; }
     .depoimento-tempo { font-size: 0.72rem; color: var(--tinta-media); font-weight: 600; }
-    .depoimento p { font-size: 0.9rem; color: var(--tinta); line-height: 1.68; margin-bottom: 0.5rem; }
+    .depoimento p { font-size: 0.9rem; color: var(--tinta); line-height: 1.66; margin-bottom: 0.45rem; }
     .depoimento-curtida {
       display: flex;
       align-items: center;
@@ -435,19 +580,19 @@
       border-radius: 8px;
       padding: 1.15rem 1.2rem;
       text-align: center;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.75rem;
     }
     .fecho-apelo p { font-size: 0.88rem; line-height: 1.65; margin-bottom: 0.55rem; }
     .fecho-apelo strong { color: var(--terra-clara); }
 
-    .faq-ar { margin-bottom: 5rem; }
+    .faq-ar { margin-bottom: 2.2rem; }
     .faq-ar h3 {
       font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--tinta-media);
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       font-family: 'Figtree', sans-serif;
     }
     .faq-linha { border-bottom: 1px solid var(--linha); }
@@ -482,7 +627,7 @@
     .rodape-jpv {
       background: linear-gradient(135deg, var(--cacau-noite), var(--terra-fundo));
       color: rgba(255,255,255,0.9);
-      padding: 1.65rem 1rem;
+      padding: 1.65rem 1rem 6.8rem;
       text-align: center;
       font-size: 0.75rem;
       line-height: 1.95;
@@ -490,73 +635,79 @@
     }
     .rodape-jpv strong { color: var(--terra-clara); }
 
-    .cta-fixo {
+    /* Barra fixa inferior enxuta e sem competição excessiva */
+    .barra-fixa-inferior {
       position: fixed;
-      bottom: 1rem;
+      bottom: 0;
       left: 0;
       right: 0;
-      width: fit-content;
-      min-width: 250px;
-      max-width: 420px;
-      margin: 0 auto;
+      background: rgba(255, 250, 245, 0.96);
+      backdrop-filter: blur(6px);
+      border-top: 1px solid var(--linha);
+      padding: 0.65rem 0.85rem;
+      z-index: 99;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .barra-fixa-inner {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .cta-fixo {
+      flex: 1;
       display: block;
       background: linear-gradient(135deg, var(--brasa), var(--brasa-fundo));
       color: var(--folha);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 800;
       text-align: center;
-      padding: 0.9rem 1.35rem;
-      border-radius: 6px;
+      padding: 0.88rem 0.9rem;
+      border-radius: 8px;
       border: none;
       cursor: pointer;
-      z-index: 99;
       font-family: 'Figtree', sans-serif;
+      box-shadow: 0 3px 10px rgba(232, 67, 43, 0.28);
     }
-
     .whatsapp-fixo {
-      position: fixed;
-      bottom: 4.8rem;
-      left: 0;
-      right: 0;
-      width: fit-content;
-      min-width: 250px;
-      max-width: 420px;
-      margin: 0 auto;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background: #25d366;
+      gap: 6px;
+      background: var(--verde-pix);
       color: #ffffff;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      text-align: center;
-      padding: 0.85rem 1.35rem;
-      border-radius: 6px;
-      z-index: 98;
+      padding: 0.88rem 0.95rem;
+      border-radius: 8px;
+      white-space: nowrap;
       font-family: 'Figtree', sans-serif;
     }
 
     @media (max-width: 600px) {
-      .selo-figura { height: 78px; }
+      .selo-figura { height: 74px; }
       .capa-img {
         aspect-ratio: 3 / 4;
-        max-height: min(84vh, 620px);
+        max-height: min(80vh, 580px);
         object-position: center 16%;
         border-radius: 6px 6px 0 0;
       }
-      .chamada { padding: 1.2rem 0 0.85rem; }
+      .chamada { padding: 1.05rem 0 0.8rem; }
       .coluna { padding: 0 0.9rem; }
-      .painel-meta { padding: 1.1rem 0.95rem 0.95rem; }
-      .painel-cifra, .painel-pct { font-size: 1.68rem; }
-      .bloco-titulo { font-size: 1.05rem; }
+      .painel-meta { padding: 1.05rem 0.95rem 0.95rem; }
+      .painel-cifra, .painel-pct { font-size: 1.62rem; }
+      .bloco-titulo { font-size: 1.04rem; }
       .bloco p { font-size: 0.95rem; }
-      .cta-fixo, .whatsapp-fixo { min-width: 0; width: calc(100% - 1.6rem); max-width: calc(100% - 1.6rem); font-size: 0.82rem; padding: 0.88rem 0.85rem; }
-      .whatsapp-fixo { bottom: 4.5rem; }
-      .faq-ar { margin-bottom: 6.5rem; }
       .grade-valores { grid-template-columns: repeat(4, 1fr); gap: 6px; }
       .btn-valor { font-size: 0.88rem; padding: 10px 2px; }
       .tag-destaque { font-size: 0.5rem; padding: 2px 4px; }
+      .qr-img { max-width: 200px; }
+      .cta-fixo { font-size: 0.82rem; padding: 0.85rem 0.65rem; }
+      .whatsapp-fixo { font-size: 0.78rem; padding: 0.85rem 0.75rem; }
+      .rodape-jpv { padding-bottom: 5.5rem; }
     }
   </style>
 </head>
@@ -589,10 +740,11 @@
     </figure>
 
     <div class="painel-meta">
+      <span class="painel-faltam">⏳ Faltam apenas R$ 2.250,07 para fechar a meta do tratamento</span>
       <div class="painel-topo">
         <div>
           <div class="painel-cifra">R$ 17.749,93</div>
-          <div class="painel-sub">de uma meta de R$ 20.000,00.</div>
+          <div class="painel-sub">arrecadados de R$ 20.000,00</div>
         </div>
         <div class="painel-pct">88,75%<small>da meta</small></div>
       </div>
@@ -603,120 +755,53 @@
       </div>
     </div>
 
-    <!-- Bloco de Doação Pix no Início -->
-    <section id="ajudar-laura">
+    <!-- Bloco de Doação Pix Otimizado -->
+    <section id="ajudar-laura" class="box-doacao">
       <div class="doar-cabeca">
         <h2>Ajude a manter a Laura respirando</h2>
-        <p>Escolha um valor abaixo, escaneie o QR Code ou clique no botão verde para copiar a chave Pix e ajudar a salvar a minha filha.</p>
+        <p>Toque em um valor abaixo para copiar a chave Pix automaticamente ou aponte a câmera para o QR Code.</p>
       </div>
 
       <!-- Grade de Botões de Valores Rápidos -->
       <div class="grade-valores">
-        <button class="btn-valor" onclick="selecionarValor('10')">R$ 10</button>
-        <button class="btn-valor" onclick="selecionarValor('20')">R$ 20</button>
+        <button type="button" class="btn-valor" data-valor="10" onclick="selecionarValor(10)">R$ 10</button>
+        <button type="button" class="btn-valor" data-valor="20" onclick="selecionarValor(20)">R$ 20</button>
 
         <div class="btn-valor-caixa-destaque">
           <span class="tag-destaque">🔥 MAIS ESCOLHIDO</span>
-          <button class="btn-valor btn-destaque" onclick="selecionarValor('50')">R$ 50</button>
+          <button type="button" class="btn-valor btn-destaque" data-valor="50" onclick="selecionarValor(50)">R$ 50</button>
         </div>
 
-        <button class="btn-valor" onclick="selecionarValor('100')">R$ 100</button>
-        <button class="btn-valor" onclick="selecionarValor('200')">R$ 200</button>
-        <button class="btn-valor" onclick="selecionarValor('300')">R$ 300</button>
-        <button class="btn-valor" onclick="selecionarValor('500')">R$ 500</button>
-        <button class="btn-valor" onclick="selecionarValor('1000')">R$ 1.000</button>
+        <button type="button" class="btn-valor" data-valor="100" onclick="selecionarValor(100)">R$ 100</button>
+        <button type="button" class="btn-valor" data-valor="200" onclick="selecionarValor(200)">R$ 200</button>
+        <button type="button" class="btn-valor" data-valor="300" onclick="selecionarValor(300)">R$ 300</button>
+        <button type="button" class="btn-valor" data-valor="500" onclick="selecionarValor(500)">R$ 500</button>
+        <button type="button" class="btn-valor" data-valor="1000" onclick="selecionarValor(1000)">R$ 1.000</button>
       </div>
 
-      <div style="text-align: center; margin: 25px 0;">
-        <div class="online-visitors-wrapper" style="margin-bottom: 14px;">
-          <div class="online-visitors-badge" style="margin: 0;">
-            <span class="green-pulse-dot"></span>
-            <span class="online-text">
-              <strong class="online-count">322</strong> pessoas online agora — faça sua parte
-            </span>
-          </div>
-        </div>
+      <div id="aviso-valor" class="aviso-valor-selecionado" role="status" aria-live="polite"></div>
 
-        <img src="flow.jpg" alt="Código QR para doação via Pix" width="400" height="400" loading="lazy" style="max-width: 450px; width: 100%; height: auto; border-radius: 12px; display: block; margin: 0 auto 15px auto;">
-
-        <button onclick="copiarPix()" id="btn-copiar-pix" style="background-color: #25d366; color: white; border: none; padding: 15px 30px; font-size: 19px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; max-width: 320px;">
+      <div class="pix-acao-area">
+        <button type="button" onclick="copiarPix()" id="btn-copiar-pix" class="btn-copiar-principal">
           📋 Copiar Chave Pix (E-mail)
         </button>
 
-        <div style="margin-top: 15px;">
-          <p style="font-size: 13px; color: #7c5c4f; margin-bottom: 5px;">Se o botão não funcionar, copie a chave abaixo:</p>
+        <div class="passos-pix">
+          <div class="passo-item"><strong>1. Copie</strong>Toque no botão verde acima</div>
+          <div class="passo-item"><strong>2. Abra o banco</strong>Vá em Pix &gt; Chave E-mail</div>
+          <div class="passo-item"><strong>3. Confirme</strong>Cole a chave e finalize</div>
+        </div>
+
+        <div class="qr-wrapper">
+          <img src="flow.jpg" alt="Código QR para doação via Pix" width="400" height="400" loading="lazy" class="qr-img">
+        </div>
+
+        <div class="chave-manual-box">
+          <p>Ou copie a chave manualmente abaixo:</p>
           <label for="texto-pix" class="sr-only">Chave Pix para copiar manualmente</label>
-          <input type="text" id="texto-pix" value="apoiealaurinha@gmail.com" readonly onclick="this.select();" style="width: 100%; max-width: 320px; padding: 10px; text-align: center; font-size: 14px; border: 1px solid #ecd800; border-radius: 6px; background: #fff; color: #3b231c;">
+          <input type="text" id="texto-pix" value="apoiealaurinha@gmail.com" readonly onclick="this.select();" class="input-chave-pix">
         </div>
       </div>
-
-      <script>
-      function selecionarValor(valor) {
-          document.querySelectorAll('.btn-valor').forEach(btn => btn.classList.remove('selecionado'));
-          const botoes = document.querySelectorAll('.btn-valor');
-          const botaoSelecionado = Array.from(botoes).find(btn => btn.textContent.includes('R$ ' + Number(valor).toLocaleString('pt-BR')));
-          if (botaoSelecionado) botaoSelecionado.classList.add('selecionado');
-          copiarPix();
-      }
-
-      function registrarCliqueCopiaPix() {
-          if (typeof fbq === 'function') {
-              fbq('trackCustom', 'PixCopyClick', { method: 'pix' });
-          }
-      }
-
-      function copiarPix() {
-          const chavePix = "apoiealaurinha@gmail.com";
-          const btn = document.getElementById("btn-copiar-pix");
-          const inputPix = document.getElementById("texto-pix");
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(chavePix).then(() => {
-                  registrarCliqueCopiaPix();
-                  sucessoCopia(btn);
-              }).catch(() => {
-                  copiaAlternativa(inputPix, btn);
-              });
-          } else {
-              copiaAlternativa(inputPix, btn);
-          }
-      }
-
-      let copiaPeloBotaoEmAndamento = false;
-
-      function copiaAlternativa(input, btn) {
-          input.focus();
-          input.select();
-          try {
-              copiaPeloBotaoEmAndamento = true;
-              const copiou = document.execCommand('copy');
-              copiaPeloBotaoEmAndamento = false;
-              if (copiou) {
-                  registrarCliqueCopiaPix();
-                  sucessoCopia(btn);
-              } else {
-                  btn.innerHTML = "⚠️ Selecione a chave acima e copie";
-              }
-          } catch (err) {
-              copiaPeloBotaoEmAndamento = false;
-              btn.innerHTML = "⚠️ Selecione a chave acima e copie";
-          }
-      }
-
-      document.getElementById('texto-pix').addEventListener('copy', function () {
-          if (!copiaPeloBotaoEmAndamento) registrarCliqueCopiaPix();
-      });
-
-      function sucessoCopia(btn) {
-          btn.innerHTML = "✅ Chave Pix Copiada com Sucesso!";
-          btn.style.backgroundColor = "#128c7e";
-
-          setTimeout(() => {
-              btn.innerHTML = "📋 Copiar Chave Pix (E-mail)";
-              btn.style.backgroundColor = "#25d366";
-          }, 3000);
-      }
-      </script>
 
       <div class="caixa-seguranca">
         <h3>🔒 Doação via Pix</h3>
@@ -725,7 +810,7 @@
         <p><strong>🔎 Transparência:</strong> Campanha realizada pela ONG Abrace uma Vida em parceria com a mãe da Laura. Todos os valores vão direto para o Pix dela.</p>
       </div>
 
-      <p class="selo-pix" id="atalho-doar" style="margin-top:0.75rem">🔒 PIX 100% Seguro · Leva menos de 1 minuto</p>
+      <p class="selo-pix" id="atalho-doar">🔒 PIX 100% Seguro · Leva menos de 1 minuto</p>
     </section>
 
     <hr class="divisa">
@@ -748,6 +833,12 @@
       "Minha filha está há 16 dias na UTI lutando contra uma pneumonia gravíssima. Eu não aguento mais ver ela sofrer e já não tenho como bancar o tratamento sozinha. Por favor, me ajudem a salvar a vida da minha pequena. Que Deus retribua em dobro a cada um. 🙏"
       <cite>— Kauane (Mãe da Laura)</cite>
     </div>
+
+    <a href="#ajudar-laura" class="cta-intermediario" onclick="if(typeof fbq==='function')fbq('trackCustom','CtaMeioClick');">
+      💚 Fazer um Pix agora e ajudar a salvar a Laura
+    </a>
+
+    <hr class="divisa">
 
     <section class="bloco">
       <h2 class="bloco-titulo">Não deixe esta história passar sem me ajudar</h2>
@@ -848,31 +939,149 @@
     © 2026 — Todos os direitos reservados
   </footer>
 
-  <!-- Botões Fixos Inferiores -->
-  <a href="https://wa.me/5519987378488?text=Ol%C3%A1%2C%20vi%20a%20campanha%20da%20Laura%20e%20gostaria%20de%20falar%20com%20a%20m%C3%A3e%20dela." target="_blank" rel="noopener noreferrer" class="whatsapp-fixo">💬 Falar com a Mãe da Laura (WhatsApp)</a>
-  <a href="#ajudar-laura" class="cta-fixo">Quero ajudar a salvar a Laura</a>
+  <!-- Barra Fixa Inferior Unificada (Doar + WhatsApp lado a lado) -->
+  <div class="barra-fixa-inferior">
+    <div class="barra-fixa-inner">
+      <a href="#ajudar-laura" class="cta-fixo" onclick="if(typeof fbq==='function')fbq('trackCustom','CtaFixoClick');">
+        💚 Ajudar a Laura (Pix)
+      </a>
+      <a href="https://wa.me/5519987378488?text=Ol%C3%A1%2C%20vi%20a%20campanha%20da%20Laura%20e%20gostaria%20de%20falar%20com%20a%20m%C3%A3e%20dela." target="_blank" rel="noopener noreferrer" class="whatsapp-fixo" onclick="if(typeof fbq==='function')fbq('trackCustom','WhatsAppClick');">
+        💬 WhatsApp
+      </a>
+    </div>
+  </div>
 
   <script>
+    let valorEscolhido = null;
+    let copiaPeloBotaoEmAndamento = false;
+    let timerResetBotao = null;
+
+    function formatarReais(valor) {
+      return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function selecionarValor(valor) {
+      valorEscolhido = Number(valor);
+
+      document.querySelectorAll('.btn-valor').forEach(btn => {
+        btn.classList.toggle('selecionado', Number(btn.dataset.valor) === valorEscolhido);
+      });
+
+      const aviso = document.getElementById('aviso-valor');
+      if (aviso) {
+        aviso.innerHTML = '✅ Chave Pix copiada! Abra o app do seu banco, cole a chave <strong>apoiealaurinha@gmail.com</strong> e digite <strong>' + formatarReais(valorEscolhido) + '</strong>.';
+        aviso.classList.add('ativo');
+      }
+
+      if (typeof fbq === 'function') {
+        fbq('trackCustom', 'PixValorSelecionado', {
+          value: valorEscolhido,
+          currency: 'BRL'
+        });
+      }
+
+      copiarPix(true);
+    }
+
+    function registrarCliqueCopiaPix() {
+      if (typeof fbq === 'function') {
+        const payload = { method: 'pix' };
+        if (valorEscolhido) {
+          payload.value = valorEscolhido;
+          payload.currency = 'BRL';
+        }
+        fbq('trackCustom', 'PixCopyClick', payload);
+      }
+    }
+
+    function copiarPix(veioDeValor) {
+      const chavePix = 'apoiealaurinha@gmail.com';
+      const btn = document.getElementById('btn-copiar-pix');
+      const inputPix = document.getElementById('texto-pix');
+
+      if (!veioDeValor) {
+        const aviso = document.getElementById('aviso-valor');
+        if (aviso && !aviso.classList.contains('ativo')) {
+          aviso.innerHTML = '✅ Chave Pix copiada! Abra o app do seu banco, cole a chave <strong>apoiealaurinha@gmail.com</strong> e informe o valor que puder doar.';
+          aviso.classList.add('ativo');
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(chavePix).then(() => {
+          registrarCliqueCopiaPix();
+          sucessoCopia(btn);
+        }).catch(() => {
+          copiaAlternativa(inputPix, btn);
+        });
+      } else {
+        copiaAlternativa(inputPix, btn);
+      }
+    }
+
+    function copiaAlternativa(input, btn) {
+      input.focus();
+      input.select();
+      try {
+        copiaPeloBotaoEmAndamento = true;
+        const copiou = document.execCommand('copy');
+        copiaPeloBotaoEmAndamento = false;
+        if (copiou) {
+          registrarCliqueCopiaPix();
+          sucessoCopia(btn);
+        } else {
+          btn.textContent = '⚠️ Selecione a chave abaixo e copie';
+        }
+      } catch (err) {
+        copiaPeloBotaoEmAndamento = false;
+        btn.textContent = '⚠️ Selecione a chave abaixo e copie';
+      }
+    }
+
+    document.getElementById('texto-pix').addEventListener('copy', function () {
+      if (!copiaPeloBotaoEmAndamento) registrarCliqueCopiaPix();
+    });
+
+    function sucessoCopia(btn) {
+      btn.textContent = valorEscolhido
+        ? '✅ Chave Copiada (' + formatarReais(valorEscolhido) + ')!'
+        : '✅ Chave Pix Copiada com Sucesso!';
+      btn.style.backgroundColor = '#128c7e';
+
+      clearTimeout(timerResetBotao);
+      timerResetBotao = setTimeout(() => {
+        btn.textContent = '📋 Copiar Chave Pix (E-mail)';
+        btn.style.backgroundColor = '#25d366';
+      }, 3500);
+    }
+
+    // FAQ acordeão acessível via aria-controls
     document.querySelectorAll('.faq-pergunta').forEach(function (item) {
       item.addEventListener('click', function () {
-        const resposta = this.nextElementSibling;
+        const panelId = this.getAttribute('aria-controls');
+        const resposta = panelId ? document.getElementById(panelId) : this.nextElementSibling;
         const expandida = this.getAttribute('aria-expanded') === 'true';
 
         this.setAttribute('aria-expanded', String(!expandida));
         this.classList.toggle('expandida', !expandida);
-        resposta.hidden = expandida;
-        resposta.classList.toggle('expandida', !expandida);
+        if (resposta) {
+          resposta.hidden = expandida;
+          resposta.classList.toggle('expandida', !expandida);
+        }
       });
     });
 
-    document.getElementById('atalho-doar').addEventListener('click', function (ev) {
-      ev.preventDefault();
-      document.getElementById('ajudar-laura').scrollIntoView({ behavior: 'smooth' });
-    });
+    const atalhoDoar = document.getElementById('atalho-doar');
+    if (atalhoDoar) {
+      atalhoDoar.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        document.getElementById('ajudar-laura').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
 
     // Contador de visitantes otimizado para não travar a CPU mobile
-    document.addEventListener("DOMContentLoaded", function () {
-      const countElements = document.querySelectorAll(".online-count");
+    document.addEventListener('DOMContentLoaded', function () {
+      const countElements = document.querySelectorAll('.online-count');
       let count = 322;
       const min = 312;
       const max = 345;
@@ -884,10 +1093,16 @@
         if (next > max) next = max - 2;
         count = next;
         countElements.forEach(el => { el.textContent = count; });
-        setTimeout(updateOnline, 6000); // Intervalo mais espaçado para poupar bateria e processamento
+        setTimeout(updateOnline, 6000);
       }
       setTimeout(updateOnline, 4000);
     });
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("index.html gerado com sucesso")
