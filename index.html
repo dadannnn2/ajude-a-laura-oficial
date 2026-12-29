@@ -369,6 +369,43 @@
     }
     .aviso-valor-selecionado.ativo { display: block; }
 
+    .destinatario-pix-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--creme);
+      border: 1px solid var(--linha);
+      border-left: 4px solid var(--terra);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      margin: 4px 0 10px;
+      font-size: 0.84rem;
+      color: var(--cacau);
+    }
+    .destinatario-pix-texto {
+      line-height: 1.35;
+    }
+    .destinatario-pix-texto strong {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 800;
+    }
+    .destinatario-banco-selo {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--folha);
+      border: 1px solid var(--linha);
+      color: var(--tinta);
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .lista-chaves-pix {
       display: flex;
       flex-direction: column;
@@ -802,6 +839,10 @@
       <div id="aviso-valor" class="aviso-valor-selecionado" role="status" aria-live="polite"></div>
 
       <span class="etapa-label">2. Copie uma das chaves Pix</span>
+      <div class="destinatario-pix-box" aria-label="Dados do destinatário">
+        <span class="destinatario-pix-texto">Destinatário: <strong>Kauane Santos</strong></span>
+        <span class="destinatario-banco-selo">🏦 Banco PicPay</span>
+      </div>
       <div class="lista-chaves-pix">
         <!-- Chave 1: E-mail -->
         <div class="item-chave-pix" id="card-pix-email">
@@ -1139,3 +1180,4 @@
   </script>
 </body>
 </html>
+```[cite: 1, 2, 3]
