@@ -262,66 +262,82 @@
     }
     .painel-rodape strong { color: var(--tinta); font-weight: 700; }
 
-    /* Caixa de Doação Pix Otimizada */
+    /* Caixa de Doação Pix Simplificada e Elegante */
     .box-doacao {
       background: var(--folha);
       border: 2px solid var(--terra);
-      border-radius: 12px;
-      padding: 1.25rem 1rem 1.15rem;
+      border-radius: 14px;
+      padding: 1.35rem 1.05rem 1.2rem;
       margin-bottom: 1.35rem;
-      box-shadow: 0 6px 20px rgba(74, 43, 34, 0.07);
+      box-shadow: 0 8px 24px rgba(74, 43, 34, 0.08);
     }
     .doar-cabeca { text-align: center; margin-bottom: 1rem; }
     .doar-cabeca h2 {
       font-family: 'Figtree', system-ui, sans-serif;
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
       line-height: 1.25;
       color: var(--cacau);
     }
-    .doar-cabeca p { font-size: 0.88rem; color: var(--tinta-media); line-height: 1.55; }
+    .doar-cabeca p {
+      font-size: 0.86rem;
+      color: var(--tinta-media);
+      line-height: 1.5;
+    }
+
+    .etapa-label {
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tinta-media);
+      margin-bottom: 8px;
+      display: block;
+      text-align: center;
+    }
 
     .grade-valores {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
-      margin: 14px 0 16px 0;
+      gap: 8px;
+      margin: 6px 0 16px 0;
       align-items: end;
     }
     .btn-valor {
-      background: #ffffff;
-      border: 2px solid var(--terra);
+      background: var(--papel);
+      border: 1.5px solid var(--linha);
       color: var(--cacau);
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      padding: 12px 4px;
+      padding: 11px 4px;
       border-radius: 8px;
       cursor: pointer;
       font-family: 'Figtree', sans-serif;
       width: 100%;
       text-align: center;
-      transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
     }
     .btn-valor:active { transform: scale(0.97); }
     .btn-valor:hover, .btn-valor.selecionado {
       background: var(--terra);
       color: #ffffff;
       border-color: var(--terra-fundo);
+      box-shadow: 0 3px 10px rgba(227, 131, 47, 0.25);
     }
     .btn-valor-caixa-destaque {
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: relative;
       width: 100%;
     }
     .tag-destaque {
       background: var(--brasa);
       color: #ffffff;
-      font-size: 0.56rem;
+      font-size: 0.54rem;
       font-weight: 900;
-      padding: 3px 6px;
+      padding: 2px 6px;
       border-radius: 4px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -332,7 +348,7 @@
     .btn-destaque {
       background: linear-gradient(135deg, var(--brasa), var(--brasa-fundo));
       color: #ffffff;
-      border: 2px solid #a62d1a;
+      border: 1.5px solid #a62d1a;
     }
     .btn-destaque.selecionado {
       background: linear-gradient(135deg, #176b3a, #128c7e);
@@ -346,159 +362,106 @@
       color: #14532d;
       border-radius: 8px;
       padding: 0.72rem 0.9rem;
-      font-size: 0.85rem;
-      line-height: 1.5;
+      font-size: 0.84rem;
+      line-height: 1.48;
       text-align: center;
-      margin-bottom: 1rem;
+      margin-bottom: 14px;
     }
     .aviso-valor-selecionado.ativo { display: block; }
 
-    .pix-acao-area { text-align: center; margin: 14px 0 8px; }
-
-    .chaves-pix-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      max-width: 460px;
-      margin: 14px auto 12px;
-      text-align: left;
-    }
-    .chave-pix-card {
-      background: var(--papel);
-      border: 2px solid var(--linha);
-      border-radius: 10px;
-      padding: 0.72rem 0.78rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    .lista-chaves-pix {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .chave-pix-card:hover {
-      border-color: var(--terra);
-      background: var(--creme);
-    }
-    .chave-pix-card.ativa {
-      border-color: var(--verde-escuro);
-      background: #f0fdf4;
-      box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.2);
-    }
-    .chave-pix-topo {
+    .item-chave-pix {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 10px;
+      background: var(--papel);
+      border: 1.5px solid var(--linha);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-    .chave-pix-tipo {
+    .item-chave-pix.copiada {
+      border-color: var(--verde-pix);
+      background: #f0fdf4;
+    }
+    .item-chave-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      text-align: left;
+    }
+    .item-chave-tipo {
       font-family: 'Figtree', sans-serif;
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--tinta-media);
+      color: var(--terra-fundo);
+      margin-bottom: 2px;
     }
-    .chave-pix-card.ativa .chave-pix-tipo { color: #166534; }
-    .chave-pix-selo {
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: var(--creme-fundo);
-      color: var(--cacau);
-    }
-    .chave-pix-card.ativa .chave-pix-selo {
-      background: #bbf7d0;
-      color: #14532d;
-    }
-    .chave-pix-valor {
+    .item-chave-pix.copiada .item-chave-tipo { color: #15803d; }
+    .item-chave-dado {
       font-family: 'Figtree', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--cacau);
       word-break: break-all;
     }
-    .chave-pix-copiar-mini {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--verde-escuro);
-      margin-top: 0.1rem;
-    }
-    @media (max-width: 600px) {
-      .chaves-pix-grid { grid-template-columns: 1fr; gap: 8px; }
-    }
-
-    .btn-copiar-principal {
-      background-color: var(--verde-pix);
+    .btn-copiar-direto {
+      background: var(--verde-pix);
       color: #ffffff;
       border: none;
-      padding: 15px 22px;
-      font-size: 1.08rem;
-      font-weight: 800;
       border-radius: 8px;
-      cursor: pointer;
-      width: 100%;
-      max-width: 380px;
+      padding: 10px 14px;
       font-family: 'Figtree', sans-serif;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(37, 211, 102, 0.25);
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
-    .btn-copiar-principal:active { transform: scale(0.98); }
-
-    .passos-pix {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      max-width: 380px;
-      margin: 12px auto 14px;
-      text-align: center;
+    .btn-copiar-direto:active { transform: scale(0.96); }
+    .btn-copiar-direto.copiado {
+      background: var(--verde-escuro);
     }
-    .passo-item {
+
+    .qr-card {
       background: var(--creme);
-      border: 1px solid var(--linha);
-      border-radius: 6px;
-      padding: 0.5rem 0.35rem;
-      font-size: 0.72rem;
-      color: var(--tinta);
-      line-height: 1.35;
+      border: 1px dashed var(--terra);
+      border-radius: 10px;
+      padding: 0.95rem 0.85rem;
+      text-align: center;
+      margin-bottom: 14px;
     }
-    .passo-item strong {
-      display: block;
-      color: var(--terra-fundo);
+    .qr-card-titulo {
       font-family: 'Figtree', sans-serif;
-      font-size: 0.75rem;
-      margin-bottom: 2px;
-    }
-
-    .qr-wrapper {
-      margin: 12px auto 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--cacau);
+      margin-bottom: 0.65rem;
     }
     .qr-img {
-      max-width: 100%;
+      max-width: 240px;
       width: 100%;
       height: auto;
-      border-radius: 10px;
-      border: 1px solid var(--linha);
+      border-radius: 8px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 12px rgba(74, 43, 34, 0.08);
       display: block;
       margin: 0 auto;
     }
-
-    .chave-manual-box { margin-top: 10px; }
-    .chave-manual-box p {
-      font-size: 12.5px;
+    .qr-card-sub {
+      font-size: 0.74rem;
       color: var(--tinta-media);
-      margin-bottom: 5px;
-    }
-    .input-chave-pix {
-      width: 100%;
-      max-width: 340px;
-      padding: 10px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      border: 1px solid var(--linha);
-      border-radius: 6px;
-      background: var(--papel);
-      color: var(--tinta);
+      margin-top: 0.55rem;
     }
 
     .caixa-seguranca {
@@ -506,20 +469,20 @@
       border: 1px solid #cfe8d7;
       border-left: 4px solid var(--verde-pix);
       border-radius: 8px;
-      padding: 0.9rem 1rem;
-      margin: 1rem 0 0.75rem;
+      padding: 0.85rem 0.95rem;
+      margin: 0.5rem 0 0.75rem;
       color: var(--tinta);
     }
     .caixa-seguranca h3 {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       color: #176b3a;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
       font-family: 'Figtree', sans-serif;
     }
     .caixa-seguranca p {
-      font-size: 0.8rem;
-      line-height: 1.55;
-      margin-bottom: 0.42rem;
+      font-size: 0.78rem;
+      line-height: 1.52;
+      margin-bottom: 0.38rem;
     }
     .caixa-seguranca p:last-child { margin-bottom: 0; }
 
@@ -527,7 +490,7 @@
       font-size: 0.75rem;
       color: var(--tinta-media);
       text-align: center;
-      margin-top: 0.65rem;
+      margin-top: 0.6rem;
       cursor: pointer;
     }
 
@@ -707,7 +670,6 @@
     }
     .rodape-jpv strong { color: var(--terra-clara); }
 
-    /* Barra fixa inferior enxuta e sem competição excessiva */
     .barra-fixa-inferior {
       position: fixed;
       bottom: 0;
@@ -776,7 +738,9 @@
       .grade-valores { grid-template-columns: repeat(4, 1fr); gap: 6px; }
       .btn-valor { font-size: 0.88rem; padding: 10px 2px; }
       .tag-destaque { font-size: 0.5rem; padding: 2px 4px; }
-      .qr-img { max-width: 100%; }
+      .item-chave-pix { flex-direction: column; align-items: stretch; gap: 8px; }
+      .btn-copiar-direto { width: 100%; text-align: center; }
+      .qr-img { max-width: 220px; }
       .cta-fixo { font-size: 0.82rem; padding: 0.85rem 0.65rem; }
       .whatsapp-fixo { font-size: 0.78rem; padding: 0.85rem 0.75rem; }
       .rodape-jpv { padding-bottom: 5.5rem; }
@@ -827,14 +791,14 @@
       </div>
     </div>
 
-    <!-- Bloco de Doação Pix Otimizado -->
+    <!-- Bloco de Doação Pix Simplificado -->
     <section id="ajudar-laura" class="box-doacao">
       <div class="doar-cabeca">
         <h2>Ajude a manter a Laura respirando</h2>
-        <p>Escolha uma chave Pix (E-mail ou Telefone), toque em um valor para copiar ou aponte a câmera para o QR Code.</p>
+        <p>Escolha um valor opcional ou copie diretamente uma das chaves Pix abaixo.</p>
       </div>
 
-      <!-- Grade de Botões de Valores Rápidos -->
+      <span class="etapa-label">1. Selecione um valor (opcional)</span>
       <div class="grade-valores">
         <button type="button" class="btn-valor" data-valor="10" onclick="selecionarValor(10)">R$ 10</button>
         <button type="button" class="btn-valor" data-valor="20" onclick="selecionarValor(20)">R$ 20</button>
@@ -853,53 +817,42 @@
 
       <div id="aviso-valor" class="aviso-valor-selecionado" role="status" aria-live="polite"></div>
 
-      <div class="pix-acao-area">
-        <div class="chaves-pix-grid" role="group" aria-label="Escolha qual chave Pix usar">
-          <button type="button" class="chave-pix-card ativa" data-chave-tipo="email" data-chave-pix="apoiealaurinha@gmail.com" data-chave-label="E-mail" onclick="selecionarChavePix('email')">
-            <div class="chave-pix-topo">
-              <span class="chave-pix-tipo">✉️ Pix E-mail</span>
-              <span class="chave-pix-selo">Selecionada</span>
-            </div>
-            <div class="chave-pix-valor">apoiealaurinha@gmail.com</div>
-            <div class="chave-pix-copiar-mini">Toque para usar e copiar</div>
-          </button>
-
-          <button type="button" class="chave-pix-card" data-chave-tipo="telefone" data-chave-pix="19987378488" data-chave-label="Telefone" onclick="selecionarChavePix('telefone')">
-            <div class="chave-pix-topo">
-              <span class="chave-pix-tipo">📱 Pix Telefone</span>
-              <span class="chave-pix-selo">Alternativa</span>
-            </div>
-            <div class="chave-pix-valor">(19) 98737-8488</div>
-            <div class="chave-pix-copiar-mini">Toque para usar e copiar</div>
+      <span class="etapa-label">2. Copie uma das chaves Pix</span>
+      <div class="lista-chaves-pix">
+        <!-- Chave 1: E-mail -->
+        <div class="item-chave-pix" id="card-pix-email">
+          <div class="item-chave-info">
+            <span class="item-chave-tipo">✉️ Chave E-mail</span>
+            <span class="item-chave-dado">apoiealaurinha@gmail.com</span>
+          </div>
+          <button type="button" class="btn-copiar-direto" id="btn-copiar-email" onclick="copiarChaveDireta('email')">
+            📋 Copiar
           </button>
         </div>
 
-        <button type="button" onclick="copiarPix()" id="btn-copiar-pix" class="btn-copiar-principal">
-          📋 Copiar Chave Pix (E-mail)
-        </button>
-
-        <div class="passos-pix">
-          <div class="passo-item"><strong>1. Copie</strong>Toque no botão verde acima</div>
-          <div class="passo-item" id="passo-banco-chave"><strong>2. Abra o banco</strong>Vá em Pix &gt; Chave E-mail</div>
-          <div class="passo-item"><strong>3. Confirme</strong>Cole a chave e finalize</div>
-        </div>
-
-        <div class="qr-wrapper">
-          <img src="flow.jpg" alt="Código QR para doação via Pix" width="400" height="400" loading="lazy" class="qr-img">
-        </div>
-
-        <div class="chave-manual-box">
-          <p id="legenda-chave-manual">Ou copie a chave Pix (E-mail) manualmente abaixo:</p>
-          <label for="texto-pix" class="sr-only">Chave Pix para copiar manualmente</label>
-          <input type="text" id="texto-pix" value="apoiealaurinha@gmail.com" readonly onclick="this.select();" class="input-chave-pix">
+        <!-- Chave 2: Telefone -->
+        <div class="item-chave-pix" id="card-pix-telefone">
+          <div class="item-chave-info">
+            <span class="item-chave-tipo">📱 Chave Telefone</span>
+            <span class="item-chave-dado">(19) 98737-8488</span>
+          </div>
+          <button type="button" class="btn-copiar-direto" id="btn-copiar-telefone" onclick="copiarChaveDireta('telefone')">
+            📋 Copiar
+          </button>
         </div>
       </div>
 
+      <!-- QR Code -->
+      <div class="qr-card">
+        <div class="qr-card-titulo">📷 Ou pague lendo o QR Code pelo app do seu banco</div>
+        <img src="flow.jpg" alt="Código QR para doação via Pix" width="240" height="240" loading="lazy" class="qr-img">
+        <p class="qr-card-sub">Abra o app do banco &gt; Pix &gt; Ler QR Code</p>
+      </div>
+
       <div class="caixa-seguranca">
-        <h3>🔒 Doação via Pix</h3>
-        <p><strong>🏦 Pagamento:</strong> A contribuição é realizada pelo aplicativo do banco ou instituição financeira escolhido por você.</p>
-        <p><strong>🎯 Destinação:</strong> Os valores arrecadados nesta campanha são destinados a ajudar a mãe solteira da Laura com as despesas relacionadas ao tratamento e aos cuidados médicos dela.</p>
-        <p><strong>🔎 Transparência:</strong> Campanha realizada pela ONG Abrace uma Vida em parceria com a mãe da Laura. Todos os valores vão direto para o Pix dela.</p>
+        <h3>🔒 Doação direta via Pix</h3>
+        <p><strong>🏦 Pagamento:</strong> Realizado diretamente pelo aplicativo do seu banco.</p>
+        <p><strong>🎯 Destinação:</strong> 100% dos valores vão direto para a conta da mãe solteira da Laura custear o tratamento e oxigênio.</p>
       </div>
 
       <p class="selo-pix" id="atalho-doar">🔒 PIX 100% Seguro · Leva menos de 1 minuto</p>
@@ -1059,52 +1012,11 @@
       }
     };
 
-    let chaveAtual = CHAVES_PIX.email;
     let valorEscolhido = null;
-    let copiaPeloBotaoEmAndamento = false;
-    let timerResetBotao = null;
+    let timersReset = {};
 
     function formatarReais(valor) {
       return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    function atualizarInterfaceChave() {
-      document.querySelectorAll('.chave-pix-card').forEach(card => {
-        const ativa = card.dataset.chaveTipo === chaveAtual.tipo;
-        card.classList.toggle('ativa', ativa);
-        const selo = card.querySelector('.chave-pix-selo');
-        if (selo) selo.textContent = ativa ? 'Selecionada' : 'Alternativa';
-      });
-
-      const inputPix = document.getElementById('texto-pix');
-      if (inputPix) inputPix.value = chaveAtual.exibicao;
-
-      const passo = document.getElementById('passo-banco-chave');
-      if (passo) passo.innerHTML = '<strong>2. Abra o banco</strong>Vá em Pix &gt; Chave ' + chaveAtual.label;
-
-      const legenda = document.getElementById('legenda-chave-manual');
-      if (legenda) legenda.textContent = 'Ou copie a chave Pix (' + chaveAtual.label + ') manualmente abaixo:';
-
-      const btn = document.getElementById('btn-copiar-pix');
-      if (btn && btn.style.backgroundColor !== 'rgb(18, 140, 126)') {
-        btn.textContent = '📋 Copiar Chave Pix (' + chaveAtual.label + ')';
-      }
-    }
-
-    function selecionarChavePix(tipo) {
-      if (!CHAVES_PIX[tipo]) return;
-      chaveAtual = CHAVES_PIX[tipo];
-      atualizarInterfaceChave();
-
-      if (typeof fbq === 'function') {
-        fbq('trackCustom', 'PixChaveSelecionada', {
-          key_type: chaveAtual.tipo,
-          value: valorEscolhido || undefined,
-          currency: valorEscolhido ? 'BRL' : undefined
-        });
-      }
-
-      copiarPix(true);
     }
 
     function selecionarValor(valor) {
@@ -1114,26 +1026,59 @@
         btn.classList.toggle('selecionado', Number(btn.dataset.valor) === valorEscolhido);
       });
 
-      const aviso = document.getElementById('aviso-valor');
-      if (aviso) {
-        aviso.innerHTML = '✅ Chave Pix (' + chaveAtual.label + ') copiada! Abra o app do seu banco, cole <strong>' + chaveAtual.exibicao + '</strong> e digite <strong>' + formatarReais(valorEscolhido) + '</strong>.';
-        aviso.classList.add('ativo');
-      }
-
       if (typeof fbq === 'function') {
         fbq('trackCustom', 'PixValorSelecionado', {
           value: valorEscolhido,
-          currency: 'BRL',
-          key_type: chaveAtual.tipo
+          currency: 'BRL'
         });
       }
 
-      copiarPix(true);
+      copiarChaveDireta('email', true);
     }
 
-    function registrarCliqueCopiaPix() {
+    function copiarChaveDireta(tipo) {
+      const chave = CHAVES_PIX[tipo];
+      if (!chave) return;
+
+      const aviso = document.getElementById('aviso-valor');
+      if (aviso) {
+        if (valorEscolhido) {
+          aviso.innerHTML = '✅ Chave <strong>' + chave.label + '</strong> copiada! Cole <strong>' + chave.exibicao + '</strong> no app do seu banco e digite <strong>' + formatarReais(valorEscolhido) + '</strong>.';
+        } else {
+          aviso.innerHTML = '✅ Chave <strong>' + chave.label + '</strong> copiada! Abra o app do seu banco, cole <strong>' + chave.exibicao + '</strong> e digite o valor que puder doar.';
+        }
+        aviso.classList.add('ativo');
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(chave.valor).then(() => {
+          registrarEventoCopia(chave);
+          animarBotaoCopiado(tipo);
+        }).catch(() => {
+          copiaFallback(chave, tipo);
+        });
+      } else {
+        copiaFallback(chave, tipo);
+      }
+    }
+
+    function copiaFallback(chave, tipo) {
+      const tempInput = document.createElement('input');
+      tempInput.value = chave.valor;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        if (document.execCommand('copy')) {
+          registrarEventoCopia(chave);
+          animarBotaoCopiado(tipo);
+        }
+      } catch (e) {}
+      document.body.removeChild(tempInput);
+    }
+
+    function registrarEventoCopia(chave) {
       if (typeof fbq === 'function') {
-        const payload = { method: 'pix', key_type: chaveAtual.tipo };
+        const payload = { method: 'pix', key_type: chave.tipo };
         if (valorEscolhido) {
           payload.value = valorEscolhido;
           payload.currency = 'BRL';
@@ -1142,68 +1087,32 @@
       }
     }
 
-    function copiarPix(veioDeValor) {
-      const chavePix = chaveAtual.valor;
-      const btn = document.getElementById('btn-copiar-pix');
-      const inputPix = document.getElementById('texto-pix');
+    function animarBotaoCopiado(tipo) {
+      document.querySelectorAll('.item-chave-pix').forEach(el => el.classList.remove('copiada'));
+      document.querySelectorAll('.btn-copiar-direto').forEach(btn => {
+        btn.classList.remove('copiado');
+        btn.textContent = '📋 Copiar';
+      });
 
-      if (!veioDeValor) {
-        const aviso = document.getElementById('aviso-valor');
-        if (aviso && !aviso.classList.contains('ativo')) {
-          aviso.innerHTML = '✅ Chave Pix (' + chaveAtual.label + ') copiada! Abra o app do seu banco, cole <strong>' + chaveAtual.exibicao + '</strong> e informe o valor que puder doar.';
-          aviso.classList.add('ativo');
+      const card = document.getElementById('card-pix-' + tipo);
+      const btn = document.getElementById('btn-copiar-' + tipo);
+
+      if (card) card.classList.add('copiada');
+      if (btn) {
+        btn.classList.add('copiado');
+        btn.textContent = '✅ Copiado!';
+      }
+
+      clearTimeout(timersReset[tipo]);
+      timersReset[tipo] = setTimeout(() => {
+        if (card) card.classList.remove('copiada');
+        if (btn) {
+          btn.classList.remove('copiado');
+          btn.textContent = '📋 Copiar';
         }
-      }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(chavePix).then(() => {
-          registrarCliqueCopiaPix();
-          sucessoCopia(btn);
-        }).catch(() => {
-          copiaAlternativa(inputPix, btn);
-        });
-      } else {
-        copiaAlternativa(inputPix, btn);
-      }
-    }
-
-    function copiaAlternativa(input, btn) {
-      input.focus();
-      input.select();
-      try {
-        copiaPeloBotaoEmAndamento = true;
-        const copiou = document.execCommand('copy');
-        copiaPeloBotaoEmAndamento = false;
-        if (copiou) {
-          registrarCliqueCopiaPix();
-          sucessoCopia(btn);
-        } else {
-          btn.textContent = '⚠️ Selecione a chave abaixo e copie';
-        }
-      } catch (err) {
-        copiaPeloBotaoEmAndamento = false;
-        btn.textContent = '⚠️ Selecione a chave abaixo e copie';
-      }
-    }
-
-    document.getElementById('texto-pix').addEventListener('copy', function () {
-      if (!copiaPeloBotaoEmAndamento) registrarCliqueCopiaPix();
-    });
-
-    function sucessoCopia(btn) {
-      btn.textContent = valorEscolhido
-        ? '✅ Chave ' + chaveAtual.label + ' Copiada (' + formatarReais(valorEscolhido) + ')!'
-        : '✅ Chave Pix (' + chaveAtual.label + ') Copiada!';
-      btn.style.backgroundColor = '#128c7e';
-
-      clearTimeout(timerResetBotao);
-      timerResetBotao = setTimeout(() => {
-        btn.textContent = '📋 Copiar Chave Pix (' + chaveAtual.label + ')';
-        btn.style.backgroundColor = '#25d366';
       }, 3500);
     }
 
-    // FAQ acordeão acessível via aria-controls
     document.querySelectorAll('.faq-pergunta').forEach(function (item) {
       item.addEventListener('click', function () {
         const panelId = this.getAttribute('aria-controls');
@@ -1227,7 +1136,6 @@
       });
     }
 
-    // Contador de visitantes otimizado para não travar a CPU mobile
     document.addEventListener('DOMContentLoaded', function () {
       const countElements = document.querySelectorAll('.online-count');
       let count = 322;
