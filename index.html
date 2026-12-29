@@ -433,56 +433,40 @@
       background: var(--verde-escuro);
     }
 
-    .qr-card {
-      background: var(--creme);
-      border: 1px dashed var(--terra);
-      border-radius: 10px;
-      padding: 0.95rem 0.85rem;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .qr-card-titulo {
-      font-family: 'Figtree', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--cacau);
-      margin-bottom: 0.65rem;
+    /* QR Code grande como no original */
+    .qr-wrapper {
+      margin: 12px auto 14px;
     }
     .qr-img {
-      max-width: 240px;
+      max-width: 100%;
       width: 100%;
       height: auto;
-      border-radius: 8px;
-      border: 2px solid #ffffff;
-      box-shadow: 0 3px 12px rgba(74, 43, 34, 0.08);
+      border-radius: 10px;
+      border: 1px solid var(--linha);
       display: block;
       margin: 0 auto;
     }
-    .qr-card-sub {
-      font-size: 0.74rem;
-      color: var(--tinta-media);
-      margin-top: 0.55rem;
-    }
 
+    /* Caixa de segurança exatamente como no original */
     .caixa-seguranca {
       background: #f7fbf8;
       border: 1px solid #cfe8d7;
       border-left: 4px solid var(--verde-pix);
       border-radius: 8px;
-      padding: 0.85rem 0.95rem;
-      margin: 0.5rem 0 0.75rem;
+      padding: 0.9rem 1rem;
+      margin: 1rem 0 0.75rem;
       color: var(--tinta);
     }
     .caixa-seguranca h3 {
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       color: #176b3a;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
       font-family: 'Figtree', sans-serif;
     }
     .caixa-seguranca p {
-      font-size: 0.78rem;
-      line-height: 1.52;
-      margin-bottom: 0.38rem;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      margin-bottom: 0.42rem;
     }
     .caixa-seguranca p:last-child { margin-bottom: 0; }
 
@@ -490,7 +474,7 @@
       font-size: 0.75rem;
       color: var(--tinta-media);
       text-align: center;
-      margin-top: 0.6rem;
+      margin-top: 0.65rem;
       cursor: pointer;
     }
 
@@ -740,7 +724,7 @@
       .tag-destaque { font-size: 0.5rem; padding: 2px 4px; }
       .item-chave-pix { flex-direction: column; align-items: stretch; gap: 8px; }
       .btn-copiar-direto { width: 100%; text-align: center; }
-      .qr-img { max-width: 220px; }
+      .qr-img { max-width: 100%; }
       .cta-fixo { font-size: 0.82rem; padding: 0.85rem 0.65rem; }
       .whatsapp-fixo { font-size: 0.78rem; padding: 0.85rem 0.75rem; }
       .rodape-jpv { padding-bottom: 5.5rem; }
@@ -842,17 +826,16 @@
         </div>
       </div>
 
-      <!-- QR Code -->
-      <div class="qr-card">
-        <div class="qr-card-titulo">📷 Ou pague lendo o QR Code pelo app do seu banco</div>
-        <img src="flow.jpg" alt="Código QR para doação via Pix" width="240" height="240" loading="lazy" class="qr-img">
-        <p class="qr-card-sub">Abra o app do banco &gt; Pix &gt; Ler QR Code</p>
+      <!-- QR Code grande -->
+      <div class="qr-wrapper">
+        <img src="flow.jpg" alt="Código QR para doação via Pix" width="400" height="400" loading="lazy" class="qr-img">
       </div>
 
       <div class="caixa-seguranca">
-        <h3>🔒 Doação direta via Pix</h3>
-        <p><strong>🏦 Pagamento:</strong> Realizado diretamente pelo aplicativo do seu banco.</p>
-        <p><strong>🎯 Destinação:</strong> 100% dos valores vão direto para a conta da mãe solteira da Laura custear o tratamento e oxigênio.</p>
+        <h3>🔒 Doação via Pix</h3>
+        <p><strong>🏦 Pagamento:</strong> A contribuição é realizada pelo aplicativo do banco ou instituição financeira escolhido por você.</p>
+        <p><strong>🎯 Destinação:</strong> Os valores arrecadados nesta campanha são destinados a ajudar a mãe solteira da Laura com as despesas relacionadas ao tratamento e aos cuidados médicos dela.</p>
+        <p><strong>🔎 Transparência:</strong> Campanha realizada pela ONG Abrace uma Vida em parceria com a mãe da Laura. Todos os valores vão direto para o Pix dela.</p>
       </div>
 
       <p class="selo-pix" id="atalho-doar">🔒 PIX 100% Seguro · Leva menos de 1 minuto</p>
